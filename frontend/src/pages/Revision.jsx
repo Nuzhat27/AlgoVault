@@ -1,17 +1,52 @@
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useData } from '../context/DataContext';
-import { todayStr } from '../utils/helpers';
+import { todayStr, isDue } from '../utils/helpers';
+import PracticeTabs from '../components/PracticeTabs';
 
 export default function Revision() {
   const { problems, loaded } = useData();
-  const due = useMemo(() => problems.filter(p => p.spacedRepetition?.nextReviewDate && todayStr(p.spacedRepetition.nextReviewDate) <= todayStr()).sort((a,b) => new Date(a.spacedRepetition.nextReviewDate) - new Date(b.spacedRepetition.nextReviewDate)), [problems]);
-  const upcoming = useMemo(() => problems.filter(p => p.spacedRepetition?.nextReviewDate && todayStr(p.spacedRepetition.nextReviewDate) > todayStr()).slice(0,8), [problems]);
-  if (!loaded) return <section className="view"><div className="empty">Loading revision queue…</div></section>;
-  return <section className="view">
-    <div className="page-head"><div><span className="eyebrow">SMART REVISION</span><h1>Your review queue</h1><div className="sub">Spaced repetition keeps solved problems from becoming forgotten problems.</div></div><span className="muted-chip">{due.length} due today</span></div>
-    <div className="tool-layout">
-      <div className="tool-card"><div className="card-heading"><div><span className="section-kicker">TODAY</span><h3>Due for review</h3></div></div><div className="tool-list">{due.length ? due.map(p => <div className="tool-list-item" key={p._id}><strong>{p.title || 'Untitled problem'}</strong><small>{p.difficulty} · {p.status} · Review now in Practice</small></div>) : <div className="empty">You're caught up. Nice work.</div>}</div></div>
-      <div className="tool-card"><span className="section-kicker">UP NEXT</span><h3>Upcoming reviews</h3><div className="tool-list">{upcoming.length ? upcoming.map(p => <div className="tool-list-item" key={p._id}><strong>{p.title || 'Untitled problem'}</strong><small>{new Date(p.spacedRepetition.nextReviewDate).toLocaleDateString()}</small></div>) : <p>No upcoming reviews yet.</p>}</div></div>
+  const navigate = useNavigate();
+  const due = useMemo(() => problems.filter(isDue).sort((a, b) => new Date(a.spacedRepetition.nextReviewDate) - new Date(b.spacedRepetition.nextReviewDate)), [problems]);
+  const upcoming = useMemo(() => problems.filter((p) => p.spacedRepetition?.nextReviewDate && todayStr(p.spacedRepetition.nextReviewDate) > todayStr()).sort((a, b) => new Date(a.spacedRepetition.nextReviewDate) - new Date(b.spacedRepetition.nextReviewDate)).slice(0, 8), [problems]);
+  const revisit = useMemo(() => problems.filter((p) => p.status === 'Needs Revisit' && !isDue(p)), [problems]);
+
+  const row = (p, note) => (
+    <div className="tool-list-item" key={p._id} style={{ cursor: 'pointer' }} onClick={() => navigate(`/practice/${p._id}`)}>
+      <strong>{p.title || 'Untitled problem'}</strong>
+      <small>{p.difficulty} · {note}</small>
     </div>
-  </section>;
+  );
+
+  return (
+    <section className="v-page">
+      <div className="v-head">
+        <div><h1>Revision</h1><p>Spaced repetition keeps solved problems from becoming forgotten ones.</p></div>
+        <span className="muted-chip">{due.length} due today</span>
+      </div>
+      <PracticeTabs />
+      {!loaded ? <div className="v-empty">Loading revision queue…</div> : (
+        <div className="v-grid-2 even">
+          <div className="v-panel">
+            <div className="v-panel-head"><h2>Due for review</h2></div>
+            <div className="tool-list" style={{ marginTop: 0 }}>
+              {due.length ? due.map((p) => row(p, 'open to review now')) : <p className="v-muted">You're caught up.</p>}
+            </div>
+            {revisit.length > 0 && (
+              <>
+                <div className="v-panel-head" style={{ marginTop: 26 }}><h2>Marked Needs Revisit</h2></div>
+                <div className="tool-list" style={{ marginTop: 0 }}>{revisit.map((p) => row(p, 'no review scheduled'))}</div>
+              </>
+            )}
+          </div>
+          <div className="v-panel">
+            <div className="v-panel-head"><h2>Coming up</h2></div>
+            <div className="tool-list" style={{ marginTop: 0 }}>
+              {upcoming.length ? upcoming.map((p) => row(p, new Date(p.spacedRepetition.nextReviewDate).toLocaleDateString())) : <p className="v-muted">No upcoming reviews yet. Schedule one from any problem.</p>}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }

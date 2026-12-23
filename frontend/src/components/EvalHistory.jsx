@@ -5,12 +5,12 @@ export default function EvalHistory({ evaluations }) {
   const sorted = [...evaluations].reverse();
   return (
     <div style={{ marginTop: 14 }}>
-      {sorted.map((e) => {
+      {sorted.map((e, idx) => {
         const r = e.report || {};
         return (
-          <div className="evalcard" key={e._id || e.createdAt}>
+          <div className="evalcard" id={idx === 0 ? 'latest-eval' : undefined} key={e._id || e.createdAt}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span className={`rating-badge ${ratingClass(r.rating)}`}>{r.rating || '—'}</span>
+              <span><span className={`rating-badge ${ratingClass(r.rating)}`}>{r.rating || '—'}</span>{idx === 0 && <span className="latest-pill">LATEST</span>}</span>
               <span style={{ color: 'var(--text-faint)', fontSize: 11.5 }}>
                 {new Date(e.createdAt).toLocaleString()} · overall {r.overallScore ?? '—'}/10
               </span>

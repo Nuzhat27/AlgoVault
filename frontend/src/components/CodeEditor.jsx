@@ -21,12 +21,12 @@ const extensionsFor = (lang) => {
   }
 };
 
-export default function CodeEditor({ value, language, onChange }) {
+export default function CodeEditor({ value, language, onChange, height = '260px' }) {
   return (
     <div className="cm-wrap">
       <CodeMirror
         value={value}
-        height="260px"
+        height={height}
         theme={dracula}
         extensions={extensionsFor(language)}
         onChange={onChange}

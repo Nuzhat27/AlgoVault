@@ -1,8 +1,8 @@
-import { timeAgo, todayStr } from '../utils/helpers';
+import { timeAgo, isDue } from '../utils/helpers';
 
 export default function ProblemRow({ problem, onOpen }) {
   const sessions = (problem.practiceSessions || []).length;
-  const due = problem.spacedRepetition?.nextReviewDate && todayStr(problem.spacedRepetition.nextReviewDate) <= todayStr();
+  const due = isDue(problem);
   return (
     <div className="prow" onClick={() => onOpen(problem._id)}>
       <div className="ttl">

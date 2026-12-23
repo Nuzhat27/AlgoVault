@@ -1,3 +1,4 @@
+import PracticeTabs from '../components/PracticeTabs';
 import { useEffect, useMemo, useState } from 'react';
 import { marked } from 'marked';
 
@@ -20,7 +21,7 @@ export default function Notes() {
   const remove = () => { const next = notes.filter(n => n.id !== draft.id); setNotes(next); setSelected(next[0]?.id || null); setDraft(next[0] || starter); };
   const preview = useMemo(() => ({ __html: marked.parse(draft.content || '*Start writing your note…*') }), [draft.content]);
 
-  return <section className="view">
+  return <section className="view"><PracticeTabs />
     <div className="page-head"><div><span className="eyebrow">DSA NOTES</span><h1>Build your own knowledge base</h1><div className="sub">Markdown-friendly notes for patterns, mistakes and interview reminders.</div></div><button className="btn btn-primary" onClick={create}>+ New note</button></div>
     <div className="note-grid">
       <aside className="tool-card"><div className="tool-list note-list">{notes.map(n => <button key={n.id} className={`note-item ${n.id === selected ? 'active' : ''}`} onClick={() => setSelected(n.id)}><strong>{n.title || 'Untitled note'}</strong><small>{n.tags || 'No tags'}</small></button>)}</div></aside>

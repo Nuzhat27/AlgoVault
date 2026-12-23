@@ -5,7 +5,7 @@ export default function Heatmap({ problems, mockSessions }) {
   const cols = useMemo(() => {
     const counts = {};
     problems.forEach((p) => (p.practiceSessions || []).forEach((s) => {
-      const d = s.timestamp.slice(0, 10);
+      const d = todayStr(s.timestamp);
       counts[d] = (counts[d] || 0) + 1;
     }));
     mockSessions.forEach((m) => {

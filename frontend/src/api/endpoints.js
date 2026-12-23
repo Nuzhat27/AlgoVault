@@ -13,6 +13,14 @@ export const loginUser = (data) =>
 export const fetchMe = () =>
   api.get("/auth/me").then((response) => response.data);
 
+export const updateProfile = (data) =>
+  api.patch("/auth/profile", data).then((response) => response.data.user);
+
+export const changePassword = (currentPassword, newPassword) =>
+  api
+    .post("/auth/change-password", { currentPassword, newPassword })
+    .then((response) => response.data);
+
 export const updateTheme = (theme) =>
   api
     .patch("/auth/theme", { theme })
@@ -103,8 +111,12 @@ export const createMockSession = (data) =>
 
 export const evaluateTranscript = (problem, transcript) =>
   api
-    .post("/evaluate", {
-      problem,
-      transcript,
-    })
+    .post(
+      "/evaluate",
+      { problem, transcript },
+      { timeout: 90000 } // Gemini can take a while; fail with a clear message instead of hanging
+    )
     .then((response) => response.data.report);
+
+export const fetchEvaluatorStatus = () =>
+  api.get("/evaluate/status").then((response) => response.data);

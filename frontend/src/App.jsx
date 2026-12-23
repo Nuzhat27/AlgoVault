@@ -5,14 +5,13 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Problems from './pages/Problems';
-import Progress from './pages/Progress';
+import ProblemPage from './pages/ProblemPage';
 import Profile from './pages/Profile';
 import Notes from './pages/Notes';
 import Revision from './pages/Revision';
 import Flashcards from './pages/Flashcards';
 import ActiveRecall from './pages/ActiveRecall';
 import FocusTimer from './pages/FocusTimer';
-import Analytics from './pages/Analytics';
 
 function PublicLayout({ children }) {
   return <div className="site-shell public-shell"><AuthNavbar /><main className="site-main">{children}</main></div>;
@@ -23,7 +22,7 @@ function PrivateLayout({ children }) {
     <div className="site-shell private-shell">
       <AuthNavbar />
       <main className="site-main">{children}</main>
-      <footer className="app-footer"><strong>AlgoFlow</strong><span>Focused DSA practice. Built for interview readiness.</span></footer>
+      <footer className="app-footer"><strong>AlgoVault</strong><span>Focused DSA practice. Built for interview readiness.</span></footer>
     </div>
   );
 }
@@ -49,7 +48,7 @@ function Home() {
       <div className="home-visual">
         <div className="glow-orb" />
         <div className="terminal-window">
-          <div className="terminal-top"><span /><span /><span /><b>algoflow://workspace</b></div>
+          <div className="terminal-top"><span /><span /><span /><b>algovault://workspace</b></div>
           <div className="terminal-body">
             <div className="code-line"><i>01</i><span><em>function</em> solve(problem) {'{'}</span></div>
             <div className="code-line"><i>02</i><span>&nbsp;&nbsp;const pattern = <strong>recognize(problem)</strong>;</span></div>
@@ -74,14 +73,15 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<PrivateLayout><Dashboard /></PrivateLayout>} />
         <Route path="/practice" element={<PrivateLayout><Problems /></PrivateLayout>} />
-        <Route path="/progress" element={<PrivateLayout><Progress /></PrivateLayout>} />
+        <Route path="/practice/:id" element={<PrivateLayout><ProblemPage /></PrivateLayout>} />
         <Route path="/profile" element={<PrivateLayout><Profile /></PrivateLayout>} />
         <Route path="/notes" element={<PrivateLayout><Notes /></PrivateLayout>} />
         <Route path="/revision" element={<PrivateLayout><Revision /></PrivateLayout>} />
         <Route path="/flashcards" element={<PrivateLayout><Flashcards /></PrivateLayout>} />
         <Route path="/recall" element={<PrivateLayout><ActiveRecall /></PrivateLayout>} />
         <Route path="/focus" element={<PrivateLayout><FocusTimer /></PrivateLayout>} />
-        <Route path="/analytics" element={<PrivateLayout><Analytics /></PrivateLayout>} />
+        <Route path="/progress" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/analytics" element={<Navigate to="/dashboard" replace />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

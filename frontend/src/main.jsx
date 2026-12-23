@@ -7,6 +7,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { DataProvider } from './context/DataContext';
 import './index.css';
+import './styles/vault.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

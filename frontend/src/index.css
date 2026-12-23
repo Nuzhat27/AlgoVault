@@ -1292,3 +1292,34 @@ body.modal-open{
     padding:13px;
   }
 }
+
+/* ===== Fixes: toast was z-index 100, modal overlay 2000 → toasts were hidden behind problem modal ===== */
+.toast{z-index:5000;max-width:min(420px,calc(100vw - 40px))}
+
+/* voice recorder / AI evaluation feedback */
+.voice-controls{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.voice-status{font-size:12px;color:var(--text-faint)}
+.voice-count{float:right;text-transform:none;color:var(--text-faint)}
+.voice-banner{font-size:12.5px;line-height:1.5;padding:10px 12px;border-radius:10px;margin:8px 0;border:1px solid #1c365a;background:#0a1a30;color:#a9bad4}
+.voice-banner code{background:#10223a;padding:1px 5px;border-radius:4px}
+.voice-banner.warn{border-color:#7a5a1f;background:#17130a;color:#f7c763}
+.voice-banner.err{border-color:rgba(255,102,117,.4);background:rgba(255,102,117,.1);color:#ff9aa4}
+.voice-banner.ok{border-color:rgba(63,218,155,.35);background:rgba(63,218,155,.08);color:#6be8b3;margin-top:10px}
+.voice-progress{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:12.5px;color:var(--text-dim)}
+.voice-progress small{color:var(--text-faint)}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid #234a79;border-top-color:#6f9fff;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.latest-pill{margin-left:8px;font:700 9px 'Space Mono',monospace;letter-spacing:.08em;padding:3px 7px;border-radius:5px;background:rgba(76,115,255,.18);color:#8db4ff}
+
+/* dashboard review strip + progress mini lists */
+.review-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.review-chip{display:flex;align-items:baseline;gap:12px;padding:16px 18px;border:1px solid #18304f;background:#091525;border-radius:13px;color:#a9bad4;cursor:pointer;text-align:left;transition:.18s}
+.review-chip:hover{border-color:#2c5da1;transform:translateY(-1px)}
+.review-chip strong{font:800 26px 'Manrope',sans-serif;color:#f5f8ff}
+.review-chip span{font-size:13px}
+.review-chip.hot{border-color:#2f5fae;background:#0b1c36}.review-chip.hot strong{color:#8db4ff}
+.review-chip.warn{border-color:#7a5a1f;background:#17130a}.review-chip.warn strong{color:#f7c763}
+.mini-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:#b5c4d9}
+.mini-list li{cursor:pointer}.mini-list li:hover{color:#fff}
+.mini-list .muted{color:#6f84a3;cursor:default}
+@media(max-width:800px){.review-strip{grid-template-columns:1fr}}

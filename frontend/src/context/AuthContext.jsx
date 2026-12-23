@@ -395,6 +395,14 @@ export function AuthProvider({ children }) {
      LOGOUT
   ======================================================= */
 
+  const updateUser = useCallback((patch) => {
+    setUser((prev) => {
+      const next = { ...(prev || {}), ...patch };
+      saveUser(next);
+      return next;
+    });
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -411,6 +419,7 @@ export function AuthProvider({ children }) {
       value={{
         user,
         setUser,
+        updateUser,
         loading,
         login,
         register,
